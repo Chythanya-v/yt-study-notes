@@ -2,12 +2,13 @@ import { useState } from 'react';
 import axios from 'axios';
 import { URLInput } from './components/URLInput';
 import { SummaryDisplay } from './components/SummaryDisplay';
-import { Sparkles } from 'lucide-react';
+
 
 function App() {
   const [notes, setNotes] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [model, setModel] = useState<string>("gemini-2.5-flash");
 
   const handleGenerate = async (url: string) => {
     setLoading(true);
@@ -15,7 +16,7 @@ function App() {
     setNotes(null);
 
     try {
-      const response = await axios.post('http://localhost:3000/api/generate', { url });
+      const response = await axios.post('http://localhost:3000/api/generate', { url, model });
       setNotes(response.data.notes);
     } catch (err: any) {
       setError(err.response?.data?.error || 'Failed to generate notes. Please check the URL and try again.');
@@ -30,17 +31,27 @@ function App() {
 
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="flex justify-center mb-4">
-            <div className="p-3 bg-gray-800 rounded-2xl shadow-lg border border-gray-700">
-              <Sparkles className="w-8 h-8 text-pink-400" />
-            </div>
-          </div>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-100 via-gray-200 to-gray-400 mb-4 tracking-tight">
             YouTube Study Notes
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto">
             Transform educational videos into concise summaries and structured study notes in seconds with AI.
           </p>
+        </div>
+
+
+        {/* Model Selection */}
+        <div className="max-w-2xl mx-auto mb-6 flex items-center gap-4 justify-center">
+          <label htmlFor="model-select" className="text-gray-300 font-medium">Model:</label>
+          <select
+            id="model-select"
+            value={model}
+            onChange={e => setModel(e.target.value)}
+            className="bg-gray-900 border border-gray-700 rounded-md px-4 py-2 text-white font-semibold focus:outline-none"
+          >
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="gpt-5-mini">GPT5 Mini</option>
+          </select>
         </div>
 
         {/* Input Section */}

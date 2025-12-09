@@ -4,7 +4,9 @@ import { Search, Loader2 } from 'lucide-react';
 interface URLInputProps {
     onSubmit: (url: string) => void;
     isLoading: boolean;
+    model?: string;
 }
+
 
 export const URLInput: React.FC<URLInputProps> = ({ onSubmit, isLoading }) => {
     const [url, setUrl] = useState('');
